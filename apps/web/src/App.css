@@ -1,0 +1,13 @@
+.auth-artwork {
+  background-image: url('/banner-login.png');
+  background-position: 50% 14%;
+  background-repeat: no-repeat;
+  background-size: 300% auto;
+}
+
+@media (max-width: 700px) {
+  .auth-artwork {
+    background-size: 100% auto;
+    background-position: 50% 14%;
+  }
+}
