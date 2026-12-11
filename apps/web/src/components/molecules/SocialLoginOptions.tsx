@@ -3,23 +3,30 @@ const providers = [
   { label: 'Gmail', src: '/gmail.png' },
 ]
 
-function SocialLoginOptions() {
+function SocialLoginOptions({ compact = false }: { compact?: boolean }) {
   return (
-    <section aria-label="Outras contas" className="flex flex-col gap-[7px]">
-      <div className="flex items-center gap-[10px] text-[10px] text-[#e0e2e3]">
-        <span className="h-px flex-1 bg-[#777c7d]" />
+    <section
+      aria-label="Outras contas"
+      className={`flex flex-col ${compact ? 'gap-1' : 'gap-[7px]'}`}
+    >
+      <div
+        className={`flex items-center gap-[10px] text-xs text-foreground-muted ${
+          compact ? 'leading-3' : ''
+        }`}
+      >
+        <span className="h-px flex-1 bg-divider" />
         <span>ou entre com outras contas</span>
-        <span className="h-px flex-1 bg-[#777c7d]" />
+        <span className="h-px flex-1 bg-divider" />
       </div>
       <ul className="flex justify-center gap-4">
         {providers.map((provider) => (
           <li
-            className="flex min-w-[22px] flex-col items-center gap-[2px] text-[8px] leading-3 text-[#d5d8d9]"
+            className="flex min-w-[22px] flex-col items-center gap-[2px] text-xs leading-3 text-social-label"
             key={provider.label}
           >
             <img
               alt=""
-              className="h-5 w-5 object-contain"
+              className={`object-contain ${compact ? 'h-4 w-4' : 'h-5 w-5'}`}
               src={provider.src}
             />
             <span>{provider.label}</span>

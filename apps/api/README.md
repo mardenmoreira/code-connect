@@ -31,6 +31,22 @@
 $ pnpm install
 ```
 
+## Database
+
+The API persists user records in PostgreSQL using Drizzle ORM. Drizzle was chosen for its TypeScript-inferred schema and queries, direct SQL-like API, and first-party NestJS integration, without generated clients or entity/decorator boilerplate. TypeORM was considered but its entity/repository abstraction is more than this small data model needs; Prisma was also considered, but its generated client adds a build step that is not needed here.
+
+Start the local database from the repository root. Its named volume keeps data across container restarts and `docker compose down`:
+
+```bash
+docker compose --env-file .env.example up -d --wait postgres
+export DATABASE_URL=postgresql://code_connect:local-dev-password@localhost:5432/code_connect
+pnpm --filter api db:migrate
+pnpm --filter api db:seed
+pnpm dev:api
+```
+
+In PowerShell, set the connection string with `$env:DATABASE_URL = "postgresql://code_connect:local-dev-password@localhost:5432/code_connect"` before running the migration, seed and API commands. The API also reads `DATABASE_URL` from the root `.env` file; add the sample value from `.env.example` there if needed, without overwriting existing environment settings. Schema changes are applied explicitly with `pnpm --filter api db:migrate`; generate a new SQL migration after changing the schema with `pnpm --filter api db:generate`. The seed inserts repeatable sample authors, posts, likes and comments, including a post without a thumbnail to demonstrate the frontend placeholder. The Compose credentials are for local development only. `docker compose down -v` removes the volume and permanently deletes its database data.
+
 ## Compile and run the project
 
 ```bash

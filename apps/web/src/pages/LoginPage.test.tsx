@@ -7,11 +7,13 @@ describe('LoginPage', () => {
     render(<LoginPage />)
 
     expect(screen.getByRole('heading', { name: 'Login' })).toBeVisible()
-    expect(
-      screen
-        .getByRole('img', { name: /profissional em um ambiente/i })
-        .getAttribute('style'),
-    ).toContain('/banner-login.png')
+    const banner = screen.getByRole('img', {
+      name: /profissional em um ambiente/i,
+    })
+    expect(banner.querySelector('source')).toHaveAttribute(
+      'srcset',
+      expect.stringContaining('/banner-login.webp'),
+    )
     expect(screen.getByText('GitHub')).toBeVisible()
     expect(screen.getByText('Gmail')).toBeVisible()
     expect(
