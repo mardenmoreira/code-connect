@@ -83,6 +83,8 @@ The API unit-test config includes `**/*.spec.ts`; the e2e config includes `**/*.
 - Organize UI with Atomic Design: atoms are the smallest reusable UI elements, molecules combine atoms, organisms compose larger interface sections, templates define page layout, and pages connect the layout to app data and routing.
 - Keep components focused and place them in the appropriate Atomic Design layer. Prefer composition and reuse; do not add layers of abstraction without a concrete need.
 - Use Tailwind CSS for component styling and responsive layouts. Prefer existing design tokens and utility classes; avoid one-off styles or a parallel styling system unless a specific requirement justifies it.
+- Use the nearest standard Tailwind font-size token (`text-xs`, `text-sm`, `text-base`, and so on) instead of arbitrary font-size utilities such as `text-[13px]`.
+- Keep the web color palette in the Tailwind v4 `@theme` block in `apps/web/src/index.css`. Add semantic `--color-*` tokens there and use the generated utilities (for example, `bg-page`, `bg-panel`, or `text-foreground`) instead of putting hex values directly in component classes.
 - Every React component must have a focused test covering its essential user-visible use. Test meaningful rendering, interactions, and relevant states through accessible queries; avoid tests coupled to implementation details or snapshot-only coverage.
 - Use the existing web test setup when available. If none exists, establish the test runner and component-testing utilities before or alongside adding component tests, and expose the test command through the web package and workspace scripts.
 

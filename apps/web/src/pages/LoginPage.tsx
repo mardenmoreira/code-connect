@@ -1,13 +1,17 @@
 import AuthenticationLayout from '../components/templates/AuthenticationLayout'
 import LoginForm from '../components/organisms/LoginForm'
 
-function LoginPage() {
+type LoginPageProps = {
+  registrationSucceeded?: boolean
+}
+
+function LoginPage({ registrationSucceeded = false }: LoginPageProps) {
   return (
     <AuthenticationLayout
       bannerAlt="Profissional em um ambiente de conexão e colaboração digital"
-      bannerSrc="/banner-login.png"
+      bannerSrc="/banner-login.webp"
     >
-      <LoginForm />
+      <LoginForm registrationSucceeded={registrationSucceeded} />
     </AuthenticationLayout>
   )
 }

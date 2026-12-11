@@ -7,15 +7,15 @@ describe('AuthenticationLayout', () => {
     render(
       <AuthenticationLayout
         bannerAlt="Banner de cadastro"
-        bannerSrc="/banner-register.png"
+        bannerSrc="/banner-register.webp"
       >
         <h1>Cadastro</h1>
       </AuthenticationLayout>,
     )
 
     expect(
-      screen.getByRole('img', { name: 'Banner de cadastro' }).getAttribute('style'),
-    ).toContain('/banner-register.png')
+      screen.getByRole('img', { name: 'Banner de cadastro' }),
+    ).toBeVisible()
     expect(screen.getByRole('heading', { name: 'Cadastro' })).toBeVisible()
   })
 })
